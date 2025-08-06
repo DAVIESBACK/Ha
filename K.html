@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ง้อที่รัก 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff0f5;
+      text-align: center;
+      padding: 50px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #ff99c8;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ff66a3;
+    }
+    #message p {
+      color: #cc0066;
+      font-size: 20px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>ง้อที่รัก 💖</h1>
+  <button onclick="apologizeToLove()">กดเพื่อดูข้อความง้อ</button>
+  <div id="message"></div>
+
+  <script>
+    function delay(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function apologizeToLove() {
+      const container = document.getElementById("message");
+      container.innerHTML = "";
+
+      const name = prompt("เค้าเรียกที่รักว่าอะไรดีน้า~ 💓", "ที่รักของเค้า") || "ที่รักของเค้า";
+
+      const messages = [
+        "เค้าขอโทษจริง ๆ นะคะ 😢",
+        "จะไม่ดื้อ ไม่เถียง ไม่ขัดใจอีกแล้วค่ะ 😭",
+        `จะฟัง ${name} ทุกอย่างเลย สัญญา! 🤞`,
+        "จะพูดจาน่ารักขึ้น ไม่เสียงดัง ไม่ประชดอีกแล้ว 🌷",
+        `เพราะ ${name} สำคัญที่สุดในโลกของเค้าเลยนะคะ 🌍`,
+        `รัก ${name} ที่สุดในโลกเลย 💘`
+      ];
+
+      for (const msg of messages) {
+        const p = document.createElement("p");
+        p.textContent = msg;
+        container.appendChild(p);
+        await delay(1000); // แสดงทีละข้อความทุก 1 วิ
+      }
+    }
+  </script>
+</body>
+</html>
